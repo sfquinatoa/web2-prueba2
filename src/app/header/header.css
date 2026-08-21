@@ -1,0 +1,60 @@
+.header {
+  height: 80px;
+  background: #172554;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  box-sizing: border-box;
+}
+
+.logo h2 {
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  color: #60a5fa;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.role {
+  background: #2563eb;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+button,
+.login-button {
+  border: none;
+  background: #dc2626;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.login-button {
+  background: #16a34a;
+}

@@ -1,0 +1,92 @@
+<div class="contact-container">
+
+  <h1>Formulario de contacto</h1>
+
+
+  <form
+    [formGroup]="contactoForm"
+    (ngSubmit)="enviar()"
+  >
+    <div>
+
+      <label>
+        Nombre
+      </label>
+
+      <input
+        type="text"
+        formControlName="nombre"
+      >
+
+      <span
+        class="error"
+        *ngIf="
+          contactoForm.get('nombre')?.invalid &&
+          contactoForm.get('nombre')?.touched
+        "
+      >
+        El nombre es obligatorio.
+      </span>
+
+    </div>
+    <br><br>
+    <div>
+
+      <label>
+        Correo electrónico
+      </label>
+
+      <input
+        type="email"
+        formControlName="email"
+      >
+
+      <span
+        class="error"
+        *ngIf="
+          contactoForm.get('email')?.invalid &&
+          contactoForm.get('email')?.touched
+        "
+      >
+        Introduce un correo válido.
+      </span>
+
+    </div>
+    <br><br>
+    <div>
+
+      <label>
+        Mensaje
+      </label>
+
+      <textarea
+        rows="6"
+        formControlName="mensaje"
+      ></textarea>
+
+      <span
+        class="error"
+        *ngIf="
+          contactoForm.get('mensaje')?.invalid &&
+          contactoForm.get('mensaje')?.touched
+        "
+      >
+        El mensaje debe tener al menos 10 caracteres.
+      </span>
+
+    </div>
+    <br><br>
+    <button type="submit">
+      Enviar
+    </button>
+
+  </form>
+
+  <div
+    *ngIf="enviado"
+    class="success"
+  >
+    Formulario enviado correctamente.
+  </div>
+
+</div>

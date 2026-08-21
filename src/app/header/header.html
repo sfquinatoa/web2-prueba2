@@ -1,0 +1,76 @@
+<header class="header">
+
+  <div class="logo">
+    <h2>Guardianes</h2>
+  </div>
+
+  <nav>
+    <a
+      routerLink="/home"
+      routerLinkActive="active"
+    >
+      Inicio
+    </a>
+
+    <a
+      routerLink="/inventario"
+      routerLinkActive="active"
+    >
+      Inventario
+    </a>
+
+    <a
+      routerLink="/contacto"
+      routerLinkActive="active"
+    >
+      Contacto
+    </a>
+
+    <a
+      *ngIf="auth.isAdmin()"
+      routerLink="/admin"
+      routerLinkActive="active"
+    >
+      Administración
+    </a>
+
+  </nav>
+
+  <div class="user-section">
+
+    <ng-container
+      *ngIf="auth.isAuthenticated(); else noSession"
+    >
+
+      <span>
+        Hola,
+        {{ auth.getUsuarioActual()?.nombre }}
+      </span>
+
+      <span class="role">
+        {{ auth.getRole() }}
+      </span>
+
+      <button
+        (click)="logout()"
+        class="logout-button"
+      >
+        Cerrar sesión
+      </button>
+
+    </ng-container>
+
+    <ng-template #noSession>
+
+      <a
+        routerLink="/login"
+        class="login-button"
+      >
+        Iniciar sesión
+      </a>
+
+    </ng-template>
+
+  </div>
+
+</header>
